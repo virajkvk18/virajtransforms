@@ -1,0 +1,22 @@
+import { useState } from 'react'
+import { Footer, MobileStickyCTA, Navbar, PrimaryButton, WhatsAppButton } from './components/ui.jsx'
+
+function ClientTimeline() {
+  return <div className="client-timeline" aria-label="Honey Koshta progress timeline"><article><b>March 2026</b><span>Before</span></article><i aria-hidden="true"></i><article><b>July 2026</b><span>Progress update</span></article><i aria-hidden="true"></i><article><b>Ongoing</b><span>Grinding daily</span></article></div>
+}
+
+function TransformationGallery() {
+  const [mode, setMode] = useState('compare')
+  const [open, setOpen] = useState(false)
+  return <section className="transformation-gallery" aria-labelledby="gallery-title"><div className="gallery-heading"><p className="eyebrow"><span></span>Client progress gallery</p><h2 id="gallery-title">PROGRESS, SHOWN<br /><em>WITH PERMISSION.</em></h2><p>Honey’s client-approved March and July images are shown without altered images or added transformation statistics. The journey is still ongoing.</p></div><div className="gallery-controls" role="group" aria-label="Gallery view"><button type="button" className={mode === 'compare' ? 'is-active' : ''} onClick={() => setMode('compare')}>Side by side</button><button type="button" className={mode === 'slider' ? 'is-active' : ''} onClick={() => setMode('slider')}>Image slider</button></div><div className={`gallery-stage ${mode}`}><figure className="gallery-before"><img src="/images/honey-before.jpeg" alt="Honey Koshta before personal training in March 2026" loading="lazy" decoding="async" /><figcaption>Before · March 2026</figcaption></figure><figure className="gallery-after"><img src="/images/honey-after.jpeg" alt="Honey Koshta progress update in July 2026" loading="lazy" decoding="async" /><figcaption>After · July 2026</figcaption></figure>{mode === 'slider' && <div className="slider-line" aria-hidden="true"><i></i></div>}<button type="button" className="gallery-fullscreen" onClick={() => setOpen(true)} aria-label="View Honey Koshta progress images fullscreen">↗ <span>Fullscreen view</span></button></div>{open && <div className="gallery-modal" role="presentation" onMouseDown={event => event.target === event.currentTarget && setOpen(false)}><section role="dialog" aria-modal="true" aria-label="Fullscreen Honey Koshta progress images"><button type="button" onClick={() => setOpen(false)} aria-label="Close fullscreen gallery">×</button><div className="fullscreen-gallery"><figure><img src="/images/honey-before.jpeg" alt="Honey Koshta before personal training in March 2026" /><figcaption>Before · March 2026</figcaption></figure><figure><img src="/images/honey-after.jpeg" alt="Honey Koshta progress update in July 2026" /><figcaption>After · July 2026</figcaption></figure></div><p>Client images are displayed with permission. Individual results vary.</p></section></div>}</section>
+}
+
+export default function Results({ onTrial, onContact }) {
+  return <main className="results-page"><Navbar onTrial={onTrial} />
+    <section className="results-hero" aria-labelledby="results-title"><p className="eyebrow"><span></span>Client experience</p><h1 id="results-title">REAL PEOPLE.<br /><em>REAL TRAINING.</em></h1><p>Every client has a different starting point, goal and journey.</p></section>
+    <section className="honey-feature" aria-labelledby="honey-title"><div className="honey-media"><img className="honey-main" src="/images/honey-training-front.jpeg" alt="Honey Koshta training at UNIX GYM" loading="lazy" decoding="async" /><img className="honey-detail" src="/images/honey-training-back.jpeg" alt="Honey Koshta during a training session" loading="lazy" decoding="async" /><div className="honey-media-note">Personal training client</div></div><div className="honey-copy"><p className="eyebrow"><span></span>Featured client</p><h2 id="honey-title">HONEY<br /><em>KOSHTA.</em></h2><p className="client-status">Personal Training Client</p><ClientTimeline /><p className="pending-copy">Honey’s approved progress images are shown here. His training journey is still ongoing.</p></div></section>
+    <TransformationGallery />
+    <section className="results-cta"><p className="eyebrow"><span></span>Your next session can be a start</p><h2>WANT TO START<br /><em>YOUR OWN JOURNEY?</em></h2><div><PrimaryButton onClick={onTrial}>Book ₹149 trial <i>↗</i></PrimaryButton><WhatsAppButton onClick={onContact} /></div></section>
+    <Footer /><MobileStickyCTA onTrial={onTrial} onContact={onContact} />
+  </main>
+}
